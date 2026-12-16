@@ -81,11 +81,6 @@
     "heading": "music is my therapist",
     "embeds": [
       {
-        "img": "https://spotify-github-profile.kittinanx.com/api/view?uid=akx6qqefj2x7ghbowoolwf0yf&cover_image=true&theme=natemoo-re&show_offline=true&background_color=000000&interchange=false&profanity=false&bar_color=79c495&bar_color_cover=false",
-        "url": "https://spotify-github-profile.kittinanx.com/api/view?uid=akx6qqefj2x7ghbowoolwf0yf&redirect=true",
-        "alt": "What I'm playing on Spotify"
-      },
-      {
         "img": "https://lastfm-recently-played.vercel.app/api?user=watchthelight&count=5",
         "url": "https://www.last.fm/user/watchthelight",
         "alt": "My recent Last.fm scrobbles"
