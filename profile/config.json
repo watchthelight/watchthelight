@@ -1,0 +1,116 @@
+{
+  "username": "watchthelight",
+  "nameLines": ["WATCH", "THE LIGHT"],
+  "tagline": "U.S. Marine. Boredom-induced developer.",
+  "subline": "Most of my bugs are timezones.",
+  "handleLine": "github.com/watchthelight  ·  watchthelight.org",
+
+  "about": [
+    { "message": "Orca: one shared queue across Spotify, TIDAL and YouTube Music", "date": "Dec 2026" },
+    { "message": "C4: a command center for every Claude Code session", "date": "Dec 2026" },
+    { "message": "Shatterfish: a Stockfish-style engine for Shattered Pixel Dungeon", "date": "Dec 2026" },
+    { "message": "wtl-dllm: a diffusion language model you can watch think", "date": "Jul 2026" },
+    { "message": "HoTTGo: homotopy type theory in Go", "date": "" },
+    { "message": "init: U.S. Marine. Boredom-induced developer.", "date": "" }
+  ],
+
+  "stack": [
+    { "name": "Rust", "icon": "rust" },
+    { "name": "Go", "icon": "go" },
+    { "name": "Python", "icon": "python" },
+    { "name": "TypeScript", "icon": "typescript" },
+    { "name": "Zig", "icon": "zig" },
+    { "name": "CUDA", "icon": "cuda" },
+    { "name": "wgpu", "icon": "wgpu" },
+    { "name": "PowerShell", "icon": "powershell" },
+    { "name": "FFmpeg", "icon": "ffmpeg" },
+    { "name": "Blender", "icon": "blender" },
+    { "name": "Next.js", "icon": "nextjs" },
+    { "name": "Postgres", "icon": "postgres" },
+    { "name": "Redis", "icon": "redis" },
+    { "name": "Nix", "icon": "nix" },
+    { "name": "Proxmox", "icon": "proxmox" },
+    { "name": "Raspberry Pi", "icon": "raspberrypi" }
+  ],
+
+  "projects": [
+    {
+      "name": "Orca",
+      "url": "https://github.com/watchthelight/Orca",
+      "description": "Friends on Spotify, TIDAL and YouTube Music hear the same song at the same moment. One Pod, one queue.",
+      "language": "Rust",
+      "tags": ["windows", "tauri", "music"]
+    },
+    {
+      "name": "C4",
+      "url": "https://github.com/watchthelight/C4",
+      "description": "A command center for Claude Code sessions: finds every session, shows what it needs, hosts real terminals.",
+      "language": "Rust",
+      "tags": ["desktop", "claude-code"]
+    },
+    {
+      "name": "Shatterfish",
+      "url": "https://github.com/watchthelight/shatterfish",
+      "description": "An engine for Shattered Pixel Dungeon in the spirit of Stockfish, measured with SPRT testing.",
+      "language": "Java",
+      "tags": ["game-ai", "headless", "sprt"]
+    },
+    {
+      "name": "HoTTGo",
+      "url": "https://github.com/watchthelight/HypergraphGo",
+      "description": "Homotopy type theory in Go, with a hypergraph library underneath.",
+      "language": "Go",
+      "tags": ["type-theory", "hypergraphs"]
+    },
+    {
+      "name": "wtl-dllm",
+      "url": "https://github.com/watchthelight/WTL-DLLM",
+      "description": "A 10M-parameter diffusion language model you can watch think, trained on one laptop.",
+      "language": "Python",
+      "tags": ["diffusion", "ml"]
+    },
+    {
+      "name": "Pawtropolis Tech",
+      "url": "https://github.com/watchthelight/pawtropolis-tech",
+      "description": "A Discord bot for community gating and moderation, with a logged review flow.",
+      "language": "TypeScript",
+      "tags": ["discord", "moderation"]
+    }
+  ],
+
+  "music": {
+    "heading": "music is my therapist",
+    "embeds": [
+      {
+        "img": "https://spotify-github-profile.kittinanx.com/api/view?uid=akx6qqefj2x7ghbowoolwf0yf&cover_image=true&theme=natemoo-re&show_offline=true&background_color=000000&interchange=false&profanity=false&bar_color=79c495&bar_color_cover=false",
+        "url": "https://spotify-github-profile.kittinanx.com/api/view?uid=akx6qqefj2x7ghbowoolwf0yf&redirect=true",
+        "alt": "What I'm playing on Spotify"
+      },
+      {
+        "img": "https://lastfm-recently-played.vercel.app/api?user=watchthelight&count=5",
+        "url": "https://www.last.fm/user/watchthelight",
+        "alt": "My recent Last.fm scrobbles"
+      }
+    ]
+  },
+
+  "links": [
+    { "name": "watchthelight.org", "icon": "site", "url": "https://watchthelight.org" },
+    { "name": "Email", "icon": "gmail", "url": "mailto:admin@watchthelight.org" },
+    { "name": "Discord", "icon": "discord", "url": "https://discord.com/users/697169405422862417" },
+    { "name": "Instagram", "icon": "instagram", "url": "https://instagram.com/watch.thelight" },
+    { "name": "Spotify", "icon": "spotify", "url": "https://open.spotify.com/user/akx6qqefj2x7ghbowoolwf0yf" },
+    { "name": "Last.fm", "icon": "lastfm", "url": "https://www.last.fm/user/watchthelight" },
+    { "name": "Bandcamp", "icon": "bandcamp", "url": "https://bandcamp.com/watchthelight" },
+    { "name": "YouTube", "icon": "youtube", "url": "https://youtube.com/@buteverythingisnormal" },
+    { "name": "Steam", "icon": "steam", "url": "https://steamcommunity.com/id/watchthelight" },
+    { "name": "Tumblr", "icon": "tumblr", "url": "https://watchthelightwastaken.tumblr.com" },
+    { "name": "Connections", "icon": "more", "url": "https://watchthelight.org/connections" }
+  ],
+
+  "support": [
+    { "name": "Cash App", "icon": "cashapp", "url": "https://cash.app/$watchthelight" },
+    { "name": "Ko-fi", "icon": "kofi", "url": "https://ko-fi.com/watchthelight" },
+    { "name": "Patreon", "icon": "patreon", "url": "https://www.patreon.com/c/watchthelight" }
+  ]
+}
