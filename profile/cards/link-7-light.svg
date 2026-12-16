@@ -13,7 +13,7 @@
 @keyframes sweep{0%,100%{opacity:0;transform:translateX(-30%)}41.67%{opacity:0;transform:translateX(-30%)}43.33%{opacity:1}63.33%{opacity:1}65%{opacity:0;transform:translateX(130%)}}
 @media (prefers-reduced-motion:reduce){.p,.f,.x,.w,.s{animation:none!important}.s{opacity:0}}
 .d11{animation-delay:0.44s}</style>
-<rect x="0.5" y="0.5" width="299" height="63" rx="6" fill="#F7FAF7" stroke="#D3E0D6"/>
+<rect x="5.5" y="5.5" width="289" height="53" rx="4" fill="#F7FAF7" stroke="#D3E0D6"/>
 <g class="x d11"><path transform="translate(22 20) scale(1)" d="M0 18.75l7.437-13.5H24l-7.438 13.5H0z" fill="#0C1911" /><text x="60" y="38" font-size="17" fill="#0C1911">Bandcamp</text><rect x="274" y="28" width="8" height="8" fill="#1B5B36"/></g>
 
 </svg>

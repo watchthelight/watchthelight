@@ -13,7 +13,7 @@
 @keyframes sweep{0%,100%{opacity:0;transform:translateX(-30%)}41.67%{opacity:0;transform:translateX(-30%)}43.33%{opacity:1}63.33%{opacity:1}65%{opacity:0;transform:translateX(130%)}}
 @media (prefers-reduced-motion:reduce){.p,.f,.x,.w,.s{animation:none!important}.s{opacity:0}}
 .d14{animation-delay:0.56s}</style>
-<rect x="0.5" y="0.5" width="299" height="63" rx="6" fill="#000000" stroke="#1A2820"/>
+<rect x="5.5" y="5.5" width="289" height="53" rx="4" fill="#000000" stroke="#1A2820"/>
 <g class="x d14"><path transform="translate(22 20) scale(1)" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" fill="#E6EFE8" /><text x="60" y="38" font-size="17" fill="#E6EFE8">YouTube</text><rect x="274" y="28" width="8" height="8" fill="#79C495"/></g>
 
 </svg>

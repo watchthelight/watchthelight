@@ -13,7 +13,7 @@
 @keyframes sweep{0%,100%{opacity:0;transform:translateX(-30%)}41.67%{opacity:0;transform:translateX(-30%)}43.33%{opacity:1}63.33%{opacity:1}65%{opacity:0;transform:translateX(130%)}}
 @media (prefers-reduced-motion:reduce){.p,.f,.x,.w,.s{animation:none!important}.s{opacity:0}}
 .d8{animation-delay:0.32s}</style>
-<rect x="0.5" y="0.5" width="299" height="63" rx="6" fill="#F7FAF7" stroke="#D3E0D6"/>
+<rect x="5.5" y="5.5" width="289" height="53" rx="4" fill="#F7FAF7" stroke="#D3E0D6"/>
 <g class="x d8"><path transform="translate(22 20) scale(1)" d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#0C1911" /><text x="60" y="38" font-size="17" fill="#0C1911">Email</text><rect x="274" y="28" width="8" height="8" fill="#1B5B36"/></g>
 
 </svg>

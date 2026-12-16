@@ -13,7 +13,7 @@
 @keyframes sweep{0%,100%{opacity:0;transform:translateX(-30%)}41.67%{opacity:0;transform:translateX(-30%)}43.33%{opacity:1}63.33%{opacity:1}65%{opacity:0;transform:translateX(130%)}}
 @media (prefers-reduced-motion:reduce){.p,.f,.x,.w,.s{animation:none!important}.s{opacity:0}}
 .d8{animation-delay:0.32s}</style>
-<rect x="0.5" y="0.5" width="299" height="63" rx="6" fill="#F7FAF7" stroke="#D3E0D6"/>
+<rect x="5.5" y="5.5" width="289" height="53" rx="4" fill="#F7FAF7" stroke="#D3E0D6"/>
 <g class="x d8"><path transform="translate(22 20) scale(1)" d="M14.563 24c-5.093 0-7.031-3.756-7.031-6.411V9.747H5.116V6.648c3.63-1.313 4.512-4.596 4.71-6.469C9.84.051 9.941 0 9.999 0h3.517v6.114h4.801v3.633h-4.82v7.47c.016 1.001.375 2.371 2.207 2.371h.09c.631-.02 1.486-.205 1.936-.419l1.156 3.425c-.436.636-2.4 1.374-4.156 1.404h-.178l.011.002z" fill="#0C1911" /><text x="60" y="38" font-size="17" fill="#0C1911">Tumblr</text><rect x="274" y="28" width="8" height="8" fill="#1B5B36"/></g>
 
 </svg>
