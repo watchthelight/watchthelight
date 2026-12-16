@@ -105,17 +105,25 @@ class Anim {
   }
 }
 
-function svgDoc(w, h, theme, anim, body, { bold = true, sample = false } = {}) {
+// Cards have no background or frame of their own, so they blend into the page and
+// into each other. frame draws an inset tile (for things you click), crop trims empty
+// space off the top and bottom.
+function svgDoc(w, h, theme, anim, body, { bold = true, sample = false, frame = 0, crop = [0, 0] } = {}) {
   const t = THEMES[theme];
   const fonts =
     `@font-face{font-family:'JBM';font-weight:400;src:url(data:font/woff2;base64,${font400}) format('woff2')}` +
     (bold ? `@font-face{font-family:'JBM';font-weight:700;src:url(data:font/woff2;base64,${font700}) format('woff2')}` : '');
   const sampleTag = sample
-    ? `<g><rect x="${w - 132}" y="14" width="116" height="24" rx="2" fill="none" stroke="${t.faint}" stroke-dasharray="3 3"/><text x="${w - 74}" y="30.5" text-anchor="middle" font-size="12" fill="${t.sub}">sample data</text></g>`
+    ? `<g><rect x="${w - 132}" y="${crop[0] + 4}" width="116" height="24" rx="2" fill="none" stroke="${t.faint}" stroke-dasharray="3 3"/><text x="${w - 74}" y="${crop[0] + 20.5}" text-anchor="middle" font-size="12" fill="${t.sub}">sample data</text></g>`
     : '';
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" font-family="${FONT_STACK}">
+  const [ct, cb] = crop;
+  const vh = h - ct - cb;
+  const tile = frame
+    ? `<rect x="${frame + 0.5}" y="${frame + 0.5}" width="${w - 2 * frame - 1}" height="${h - 2 * frame - 1}" rx="4" fill="${t.bg}" stroke="${t.border}"/>`
+    : '';
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${vh}" viewBox="0 ${ct} ${w} ${vh}" font-family="${FONT_STACK}">
 <style>${fonts}text{font-family:${FONT_STACK}}${anim ? anim.css() : ''}</style>
-<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="6" fill="${t.bg}" stroke="${t.border}"/>
+${tile}
 ${body}
 ${sampleTag}
 </svg>`;
@@ -276,7 +284,7 @@ function header(theme) {
   body += `<defs><clipPath id="nameclip">${clip}</clipPath><linearGradient id="sweep" x1="0" x2="1"><stop offset="0" stop-color="${t.glow}" stop-opacity="0"/><stop offset=".5" stop-color="${t.glow}" stop-opacity="${theme === 'dark' ? 0.75 : 0.55}"/><stop offset="1" stop-color="${t.glow}" stop-opacity="0"/></linearGradient></defs>`;
   body += `<g clip-path="url(#nameclip)"><rect class="s" x="${nx}" y="${ny}" width="${Math.round(gw * 0.35)}" height="${gh}" fill="url(#sweep)" opacity="0"/></g>`;
 
-  return svgDoc(W, H, theme, a, body);
+  return svgDoc(W, H, theme, a, body, { crop: [38, 39] });
 }
 
 // ---------- about: git log --graph ----------
@@ -303,7 +311,7 @@ function about(theme) {
     if (it.date) body += `<text x="${W - 40}" y="${y + 6}" font-size="15" text-anchor="end" fill="${t.faint}">${esc(it.date)}</text>`;
     body += `</g>`;
   });
-  return svgDoc(W, H, theme, a, body);
+  return svgDoc(W, H, theme, a, body, { crop: [20, 52] });
 }
 
 function cardTitle(t, a, cmd, x = 40, y = 44) {
@@ -333,7 +341,7 @@ function stack(theme) {
     body += `<text x="${x + tw / 2}" y="${y + th - 18}" font-size="14" text-anchor="middle" fill="${t.sub}">${esc(it.name)}</text>`;
     body += `</g>`;
   });
-  return svgDoc(W, H, theme, a, body, { bold: true });
+  return svgDoc(W, H, theme, a, body, { bold: true, crop: [20, 21] });
 }
 
 // ---------- stats ----------
@@ -370,7 +378,7 @@ function stats(theme) {
     if (note) body += `<text x="${cx}" y="${base + 44}" font-size="12" text-anchor="middle" fill="${t.faint}">${note}</text>`;
   });
   body += `<rect x="${ox}" y="${base}" width="${items.length * colW}" height="1" fill="${t.border}"/>`;
-  return svgDoc(W, H, theme, a, body, { sample: SAMPLE });
+  return svgDoc(W, H, theme, a, body, { sample: SAMPLE, crop: [20, 0] });
 }
 
 // ---------- languages ----------
@@ -405,7 +413,7 @@ function languages(theme) {
     body += `<text x="${lx + 26}" y="${y}" font-size="16" fill="${t.text}">${esc(e.name)}</text>`;
     body += `<text x="${W - 36}" y="${y}" font-size="16" text-anchor="end" fill="${t.sub}">${counts[ei]}%</text></g>`;
   });
-  return svgDoc(W, H, theme, a, body, { sample: SAMPLE });
+  return svgDoc(W, H, theme, a, body, { sample: SAMPLE, crop: [20, 0] });
 }
 
 // ---------- streak ----------
@@ -460,7 +468,7 @@ function streak(theme) {
   body += stat(oy + 76, 1.2, `${st.current}d`, 'current streak', st.current ? `${shortDate(st.curStart)} to ${shortDate(st.curEnd)}` : '');
   body += stat(oy + 130, 4.9, `${st.longest.len}d`, 'longest streak', st.longest.len ? `${shortDate(st.longest.start)} to ${shortDate(st.longest.end)}` : '');
   body += `<rect x="${px - 30}" y="${oy}" width="1" height="${7 * pitch}" fill="${t.border}"/>`;
-  return svgDoc(W, H, theme, a, body, { sample: SAMPLE });
+  return svgDoc(W, H, theme, a, body, { sample: SAMPLE, crop: [20, 15] });
 }
 
 // ---------- section heading ----------
@@ -475,7 +483,7 @@ function heading(theme, cmd, note = '') {
     body += `<rect class="p ${a.cls(0.2 + i * 0.04)}" x="${W - 40 - (n - i) * 14}" y="31" width="12" height="12" rx="1" fill="${t.sq[lvl]}"/>`;
   }
   if (note) body += `<text x="${W - 40 - n * 14 - 20}" y="46" font-size="14" text-anchor="end" fill="${t.faint}">${esc(note)}</text>`;
-  return svgDoc(W, H, theme, a, body, { bold: true });
+  return svgDoc(W, H, theme, a, body, { bold: true, crop: [19, 14] });
 }
 
 // ---------- project ----------
@@ -503,7 +511,7 @@ function project(theme, p, idx) {
     body += `<g class="p ${a.cls(0.85 + i * 0.12)}"><rect x="${x}" y="${by - 16}" width="${w}" height="22" rx="2" fill="${t.sq[1]}"/><text x="${x + w / 2}" y="${by - 1}" font-size="13" text-anchor="middle" fill="${theme === 'dark' ? t.sq[4] : t.sq[4]}">${esc(tag)}</text></g>`;
     x += w + 8;
   });
-  return svgDoc(W, H, theme, a, body);
+  return svgDoc(W, H, theme, a, body, { frame: 6 });
 }
 
 // ---------- link button ----------
@@ -517,7 +525,7 @@ function button(theme, l, idx) {
   body += `<text x="60" y="38" font-size="17" fill="${t.text}">${esc(l.name)}</text>`;
   body += `<rect x="${W - 26}" y="${H / 2 - 4}" width="8" height="8" fill="${t.sq[4]}"/>`;
   body += `</g>`;
-  return svgDoc(W, H, theme, a, body, { bold: false });
+  return svgDoc(W, H, theme, a, body, { bold: false, frame: 5 });
 }
 
 // ---------- footer ----------
@@ -533,7 +541,7 @@ function footer(theme) {
   }
   body += `<g class="f ${a.cls(0.5 + n * 0.05 + 0.2)}"><text x="40" y="${oy + 54}" font-size="16" fill="${t.sub}">Everything up-to-date.</text>`;
   body += `<text x="${W - 40}" y="${oy + 54}" font-size="13" text-anchor="end" fill="${t.faint}">${SAMPLE ? 'sample data' : 'cards drawn ' + new Date(data.fetchedAt).toISOString().slice(0, 10)}</text></g>`;
-  return svgDoc(W, H, theme, a, body, { bold: true });
+  return svgDoc(W, H, theme, a, body, { bold: true, crop: [20, 14] });
 }
 
 // ---------- sample data ----------
@@ -573,47 +581,37 @@ function pic(name, alt, width, href) {
   return href ? `<a href="${esc(href)}">${img}</a>` : img;
 }
 
+// One HTML block with no blank lines and no spaces between images, so GitHub adds no
+// paragraph gaps and the cards sit edge to edge.
 function readme() {
-  const L = [];
-  L.push('<!-- Generated by profile/render.mjs. Edit profile/config.json, not this file. -->');
-  L.push('<div align="center">');
-  L.push('');
-  L.push(pic('header', config.nameLines.join(' '), '100%'));
-  L.push(pic('about', `git log: ${config.about.map((x) => x.message).join('; ')}`, '100%'));
-  L.push(pic('stack', `Stack: ${config.stack.map((x) => x.name).join(', ')}`, '100%'));
-  L.push('');
-  L.push(`${pic('stats', 'GitHub stats: commits, pull requests, issues, stars and repos', '49%')} ${pic('languages', 'Top languages by code size', '49%')}`);
-  L.push('');
-  L.push(pic('streak', 'Contributions over the past year with current and longest streak', '100%'));
-  L.push(pic('projects', 'Projects', '100%'));
-  L.push('');
+  const rows = [];
+  rows.push(pic('header', config.nameLines.join(' '), '100%'));
+  rows.push(pic('about', `git log: ${config.about.map((x) => x.message).join('; ')}`, '100%'));
+  rows.push(pic('stack', `Stack: ${config.stack.map((x) => x.name).join(', ')}`, '100%'));
+  rows.push(pic('stats', 'GitHub stats: commits, pull requests, issues, stars and repos', '50%') + pic('languages', 'Top languages by code size', '50%'));
+  rows.push(pic('streak', 'Contributions over the past year with current and longest streak', '100%'));
+  rows.push(pic('projects', 'Projects', '100%'));
   for (let i = 0; i < config.projects.length; i += 2) {
-    L.push(config.projects.slice(i, i + 2).map((p, k) => pic(`project-${i + k + 1}`, `${p.name}: ${p.description}`, '49%', p.url)).join(' '));
-    L.push('');
+    rows.push(config.projects.slice(i, i + 2).map((p, k) => pic(`project-${i + k + 1}`, `${p.name}: ${p.description}`, '50%', p.url)).join(''));
   }
   if (config.music) {
-    L.push(pic('music', config.music.heading, '100%'));
-    L.push('');
-    L.push(config.music.embeds.map((m) => `<a href="${esc(m.url)}"><img src="${esc(m.img)}" height="180" alt="${esc(m.alt)}"></a>`).join(' '));
-    L.push('');
+    rows.push(pic('music', config.music.heading, '100%'));
+    rows.push(config.music.embeds.map((m) => `<a href="${esc(m.url)}"><img src="${esc(m.img)}" height="180" alt="${esc(m.alt)}"></a>`).join(' '));
   }
-  L.push(pic('links', 'Links', '100%'));
-  L.push('');
+  rows.push(pic('links', 'Links', '100%'));
   for (let i = 0; i < config.links.length; i += 4) {
-    L.push(config.links.slice(i, i + 4).map((l, k) => pic(`link-${i + k + 1}`, l.name, '23%', l.url)).join(' '));
-    L.push('');
+    rows.push(config.links.slice(i, i + 4).map((l, k) => pic(`link-${i + k + 1}`, l.name, '25%', l.url)).join(''));
   }
   if (config.support?.length) {
-    L.push(pic('support', 'Support', '100%'));
-    L.push('');
-    L.push(config.support.map((l, k) => pic(`support-${k + 1}`, l.name, '23%', l.url)).join(' '));
-    L.push('');
+    rows.push(pic('support', 'Support', '100%'));
+    rows.push(config.support.map((l, k) => pic(`support-${k + 1}`, l.name, '25%', l.url)).join(''));
   }
-  L.push(pic('footer', 'git push origin main: Everything up-to-date', '100%'));
-  L.push('');
-  L.push('</div>');
-  L.push('');
-  return L.join('\n');
+  rows.push(pic('footer', 'git push origin main: Everything up-to-date', '100%'));
+  return [
+    '<!-- Generated by profile/render.mjs. Edit profile/config.json, not this file. -->',
+    `<div align="center">${rows.join('<br>')}</div>`,
+    '',
+  ].join('\n');
 }
 
 // ---------- write ----------
