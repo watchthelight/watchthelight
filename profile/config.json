@@ -3,9 +3,6 @@
   "orgs": ["watchthelight-labs"],
   "orgsNote": "incl. labs",
   "nameLines": ["WATCH", "THE LIGHT"],
-  "tagline": "U.S. Marine. Boredom-induced developer.",
-  "subline": "Most of my bugs are timezones.",
-  "handleLine": "github.com/watchthelight  ·  watchthelight.org",
 
   "about": [
     { "message": "Orca: one shared queue across Spotify, TIDAL and YouTube Music", "date": "Dec 2026" },
