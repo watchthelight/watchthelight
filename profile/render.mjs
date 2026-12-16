@@ -345,12 +345,13 @@ const HALF_H = 380;
 function stats(theme) {
   const t = THEMES[theme];
   const s = data.stats;
+  const withOrgs = s.orgs && s.orgs.length ? config.orgsNote || 'incl. orgs' : 'own repos';
   const items = [
-    ['commits', s.commits, 'past year'],
-    ['PRs', s.prs, ''],
-    ['issues', s.issues, ''],
-    ['stars', s.stars, ''],
-    ['repos', s.repos, ''],
+    ['commits', s.commits, s.commitsPrivate === false ? 'public, 1 yr' : 'past year'],
+    ['PRs', s.prs, 'all time'],
+    ['issues', s.issues, 'all time'],
+    ['stars', s.stars, withOrgs],
+    ['repos', s.repos, withOrgs],
   ];
   const W = 630, H = HALF_H;
   const a = new Anim(12);
@@ -359,7 +360,7 @@ function stats(theme) {
   const ox = (W - items.length * colW) / 2;
   const maxLog = Math.max(...items.map(([, n]) => Math.log10(n + 1)), 1);
   const maxBlocks = 12;
-  items.forEach(([label, n], i) => {
+  items.forEach(([label, n, note], i) => {
     const cx = ox + i * colW + colW / 2;
     const blocks = Math.max(1, Math.round((Math.log10(n + 1) / maxLog) * maxBlocks));
     for (let b = 0; b < blocks; b++) {
@@ -370,6 +371,7 @@ function stats(theme) {
     const topY = base - blocks * (block + bgap) - 14;
     body += `<text class="f ${a.cls(0.4 + i * 0.25 + blocks * 0.07)}" x="${cx}" y="${topY}" font-size="22" font-weight="700" text-anchor="middle" fill="${t.text}">${fmt(n)}</text>`;
     body += `<text x="${cx}" y="${base + 26}" font-size="14" text-anchor="middle" fill="${t.sub}">${label}</text>`;
+    if (note) body += `<text x="${cx}" y="${base + 44}" font-size="12" text-anchor="middle" fill="${t.faint}">${note}</text>`;
   });
   body += `<rect x="${ox}" y="${base}" width="${items.length * colW}" height="1" fill="${t.border}"/>`;
   return svgDoc(W, H, theme, a, body, { sample: SAMPLE });

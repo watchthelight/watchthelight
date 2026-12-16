@@ -1,5 +1,6 @@
 // Reads public GitHub data for the profile cards and saves it to profile/data/github.json.
-// Needs GITHUB_TOKEN (or PROFILE_TOKEN for private repo counts). With no token it exits quietly.
+// Needs GITHUB_TOKEN. A PROFILE_TOKEN of the profile owner also counts private commits.
+// With no token it exits quietly.
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -65,10 +66,31 @@ query($login: String!, $after: String) {
   }
 }`;
 
+// Public, non-fork repos of the orgs named in config.json (orgs you run, like watchthelight-labs).
+const ORG_QUERY = `
+query($org: String!, $after: String) {
+  organization(login: $org) {
+    repositories(isFork: false, privacy: PUBLIC, first: 100, after: $after) {
+      totalCount
+      pageInfo { hasNextPage endCursor }
+      nodes {
+        isPrivate
+        stargazerCount
+        languages(first: 12, orderBy: { field: SIZE, direction: DESC }) {
+          edges { size node { name color } }
+        }
+      }
+    }
+  }
+}`;
+
 const LEVEL = { NONE: 0, FIRST_QUARTILE: 1, SECOND_QUARTILE: 2, THIRD_QUARTILE: 3, FOURTH_QUARTILE: 4 };
 
 const login = config.username;
 const u = (await gql(USER_QUERY, { login })).user;
+// PROFILE_TOKEN is the owner's own read-only token, which also sees private commits.
+// The workflow's GITHUB_TOKEN sees public ones only.
+const ownToken = Boolean(process.env.PROFILE_TOKEN);
 
 let repos = [];
 let after = null;
@@ -79,6 +101,17 @@ do {
   repos = repos.concat(page.nodes);
   after = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
 } while (after);
+
+const orgs = config.orgs || [];
+for (const org of orgs) {
+  let cursor = null;
+  do {
+    const page = (await gql(ORG_QUERY, { org, after: cursor })).organization.repositories;
+    repos = repos.concat(page.nodes);
+    cursor = page.pageInfo.hasNextPage ? page.pageInfo.endCursor : null;
+    if (!cursor) totalRepos += page.totalCount;
+  } while (cursor);
+}
 
 const languages = {};
 for (const r of repos) {
@@ -98,9 +131,13 @@ const data = {
   fetchedAt: new Date().toISOString(),
   login,
   stats: {
-    commits: cc.totalCommitContributions + cc.restrictedContributionsCount,
+    // restrictedContributionsCount is every private contribution (issues and reviews too),
+    // so it is not added here. Commits are the public ones unless the token is the owner's.
+    commits: cc.totalCommitContributions,
+    commitsPrivate: ownToken,
     prs: u.pullRequests.totalCount,
     issues: u.issues.totalCount,
+    orgs,
     stars: repos.reduce((s, r) => s + r.stargazerCount, 0),
     repos: totalRepos,
     followers: u.followers.totalCount,
@@ -111,4 +148,5 @@ const data = {
 
 await mkdir(join(here, 'data'), { recursive: true });
 await writeFile(join(here, 'data', 'github.json'), JSON.stringify(data, null, 2));
-console.log(`fetch: saved ${days.length} days, ${repos.length} repos, ${data.languages.length} languages.`);
+console.log(`fetch: saved ${days.length} days, ${repos.length} repos (${orgs.length} orgs), ${data.languages.length} languages.`);
+console.log(`fetch: commits ${data.stats.commits}${ownToken ? '' : ' public'}, PRs ${data.stats.prs}, issues ${data.stats.issues}, stars ${data.stats.stars}, repos ${data.stats.repos}.`);

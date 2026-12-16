@@ -1,5 +1,7 @@
 {
   "username": "watchthelight",
+  "orgs": ["watchthelight-labs"],
+  "orgsNote": "incl. labs",
   "nameLines": ["WATCH", "THE LIGHT"],
   "tagline": "U.S. Marine. Boredom-induced developer.",
   "subline": "Most of my bugs are timezones.",
